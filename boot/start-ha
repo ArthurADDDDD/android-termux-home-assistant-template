@@ -1,0 +1,13 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Termux:Boot 入口 — 开机自启 HA + SSH 反向隧道
+# 路径: ~/.termux/boot/start-ha
+# 依赖: Termux:Boot app, tmux
+
+tmux kill-session -t ha 2>/dev/null || true
+tmux new-session -d -s ha -x 220 -y 50
+
+# 窗口 0: HA 主进程（前台日志）
+tmux send-keys -t ha:0 'bash ~/ha/scripts/start-ha.sh' Enter
+
+# 窗口 1: 等待 HA 就绪后启动 SSH 反向隧道
+tmux new-window -t ha: 'bash ~/.termux/boot/wait-and-tunnel.sh; exec bash'

@@ -1,0 +1,26 @@
+# android-termux-home-assistant-template gitignore
+
+# Secrets — never commit real credentials
+.chisel-auth
+.google_home_env
+config/google_service_account.json
+*.env
+
+# Sensitive scripts (user-generated, may contain real values)
+scripts/run-ngrok.sh
+scripts/run-serveo.sh
+scripts/run-cloudflare.sh
+scripts/test-*.py
+scripts/midea-*.sh
+scripts/midea-*.py
+
+# User's real HA config (copy from .example.yaml)
+config/configuration.yaml
+
+# Build artifacts
+.bak/
+*.pyc
+__pycache__/
+.DS_Store
+*.swp
+*~

@@ -1,0 +1,9 @@
+# Chisel tunnel auth — copy to ~/ha/.chisel-auth and fill in your values
+# This file is gitignored; never commit real credentials.
+
+SERVER_HOST="YOUR_SERVER_HOST"
+SERVER_IP="YOUR_SERVER_IP"
+TUNNEL_PATH="YOUR_TUNNEL_PATH"
+AUTH="YOUR_CHISEL_AUTH"
+REMOTE_PORT="18123"
+LOCAL_PORT="8123"
