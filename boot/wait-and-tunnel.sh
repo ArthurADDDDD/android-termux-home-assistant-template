@@ -1,6 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# 等待 HA (port 8123) HTTP 就绪后启动 SSH 反向隧道
+# 等待 HA (port 8123) HTTP 就绪后启动可选 Chisel 反向隧道
 # 路径: ~/.termux/boot/wait-and-tunnel.sh
+# 说明: 由 boot/start-ha 在存在 ~/ha/.chisel-auth 时调用，隧道是可选的。
 #
 # ⚠️ 为什么用 HTTP 检测而不是 ss / netstat:
 # Android proot/udocker 环境下 ss 看不到容器内映射的端口，

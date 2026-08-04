@@ -11,7 +11,7 @@ FORCE="${1:-}"
 
 echo ""
 echo "========================================="
-echo "  ha-phone: 清理现有安装"
+echo "  Home Assistant Termux Toolkit: 清理现有安装"
 echo "========================================="
 echo ""
 

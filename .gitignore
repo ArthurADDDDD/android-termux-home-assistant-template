@@ -1,4 +1,4 @@
-# android-termux-home-assistant-template gitignore
+# home-assistant-termux-toolkit gitignore
 
 # Secrets — never commit real credentials
 .chisel-auth

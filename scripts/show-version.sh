@@ -6,7 +6,7 @@ source "${SCRIPT_DIR}/../lib/utils.sh"
 
 echo ""
 echo "========================================="
-echo "  ha-phone 版本信息"
+echo "  Home Assistant Termux Toolkit 版本信息"
 echo "========================================="
 echo ""
 
@@ -81,7 +81,7 @@ echo "  IP            : $(get_lan_ip)"
 
 # 仓库版本
 if [ -d "${SCRIPT_DIR}/../.git" ]; then
-    echo "  ha-phone repo : $(cd "${SCRIPT_DIR}/.." && git rev-parse --short HEAD 2>/dev/null || echo 'unknown')"
+    echo "  Toolkit repo  : $(cd "${SCRIPT_DIR}/.." && git rev-parse --short HEAD 2>/dev/null || echo 'unknown')"
 fi
 
 echo ""

@@ -1,0 +1,22 @@
+# Google Home 桥接示例（设备专用，非默认配置）
+#
+# 重要：YOUR_PROJECT_ID 必须 == Google Home Developer Console 项目 ID，
+#       且 Service Account 必须在同一个 GCP 项目里，否则 reportState/request_sync 永远 404。
+#
+# 使用：把下面内容合并到 ~/HomeAssistant-Termux/haconfig/configuration.yaml，
+#       并把 Service Account 密钥放到同目录 google_service_account.json。
+# 详细步骤见 docs/google-home.md。
+
+google_assistant:
+  project_id: YOUR_PROJECT_ID
+  service_account: !include google_service_account.json
+  report_state: true
+  expose_by_default: true
+  entity_config:
+    # 隐藏冗余 sub-entity（每台设备保留主控制 entity，其余设置 expose: false）
+    # 示例：switch.<DEVICE_ID>_sub_switch: { expose: false }
+
+    # water_heater 域在 google_assistant 集成里 SYNC attributes 为空，Google 丢弃
+    # → 隐藏原 water_heater，用 water-heater-thermostat-example.yaml 的 generic_thermostat 包装暴露
+    water_heater.<WATER_HEATER_ID>:
+      expose: false

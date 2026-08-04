@@ -6,7 +6,7 @@ source "${SCRIPT_DIR}/../lib/utils.sh"
 
 echo ""
 echo "========================================="
-echo "  ha-phone 健康检查"
+echo "  Home Assistant Termux Toolkit 健康检查"
 echo "  $(date '+%Y-%m-%d %H:%M:%S')"
 echo "========================================="
 

@@ -6,7 +6,7 @@ BASE_URL="https://github.com/huytungst/HomeAssistant-Termux.git"
 HA_BASE_DIR="${HOME}/HomeAssistant-Termux"
 
 echo "========================================="
-echo "  ha-phone bootstrap: 基项目同步"
+echo "  Home Assistant Termux Toolkit bootstrap: 基项目同步"
 echo "========================================="
 echo ""
 

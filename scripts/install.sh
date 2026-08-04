@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# scripts/install.sh — 一键安装 / 初始化 ha-phone
+# scripts/install.sh — 一键安装 / 初始化 Home Assistant Termux Toolkit
 # 幂等：可安全重复执行
 set -euo pipefail
 
@@ -9,9 +9,9 @@ REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 # ── 环境检查 ─────────────────────────────────────────────────────────────────
 echo ""
 echo "========================================="
-echo "  ha-phone: Home Assistant 手机部署"
-echo "  主机: Sony Xperia 1 III / Termux"
-echo "  目标: HA + Xiaomi Home 集成"
+echo "  Home Assistant Termux Toolkit"
+echo "  主机: Termux (无 Root)"
+echo "  容器: udocker + homeassistant/home-assistant:stable"
 echo "========================================="
 echo ""
 
@@ -19,6 +19,19 @@ if [ ! -d "/data/data/com.termux" ]; then
     echo "[ERROR] 请在 Termux 中运行此脚本"
     exit 1
 fi
+
+# ── 架构检查：当前仅适配 arm64/aarch64 ───────────────────────────────────────
+ARCH="$(uname -m 2>/dev/null || echo unknown)"
+case "$ARCH" in
+    aarch64|arm64|arm64-v8a)
+        echo "  ✓ 架构: ${ARCH}（受支持）"
+        ;;
+    *)
+        echo "[ERROR] 当前仅适配 arm64/aarch64（检测到 ${ARCH}）"
+        echo "        本工具箱固定使用 linux/arm64 镜像，32 位 ARM 与 x86 Android 设备不受支持。"
+        exit 1
+        ;;
+esac
 
 # ── 使脚本可执行 ─────────────────────────────────────────────────────────────
 chmod +x "$REPO_DIR"/bootstrap/*.sh 2>/dev/null || true
@@ -62,22 +75,40 @@ HA_BASE="${HOME}/HomeAssistant-Termux"
 HA_CONFIG="${HA_BASE}/haconfig"
 mkdir -p "$HA_CONFIG"
 
-# configuration.yaml
-if [ -f "$HA_CONFIG/configuration.yaml" ]; then
-    echo "  ▶ configuration.yaml 已存在，跳过（如需覆盖请手动删除）"
-else
-    cp "$REPO_DIR/config/configuration.yaml" "$HA_CONFIG/configuration.yaml"
-    echo "  ✓ configuration.yaml 已部署"
-fi
+# 从模板部署默认配置：只在目标不存在时复制，绝不覆盖用户已有配置。
+# 目标文件: configuration.yaml ← config/configuration.example.yaml
+#           scripts.yaml      ← config/scripts.yaml
+deploy_config() {
+    local src="$1"
+    local dest="$2"
+    local label="$3"
+    if [ ! -f "$src" ]; then
+        echo "  [WARN] 模板缺失，跳过: $src"
+        return
+    fi
+    if [ -f "$dest" ]; then
+        echo "  ▶ ${label} 已存在，跳过（如需覆盖请手动删除 $dest）"
+    else
+        cp "$src" "$dest"
+        echo "  ✓ ${label} 已部署"
+    fi
+}
 
-# ── Step 5: Xiaomi Home 集成 ─────────────────────────────────────────────────
+deploy_config "$REPO_DIR/config/configuration.example.yaml" "$HA_CONFIG/configuration.yaml" "configuration.yaml"
+deploy_config "$REPO_DIR/config/scripts.yaml"                "$HA_CONFIG/scripts.yaml"      "scripts.yaml"
+
+# ── Step 5: Xiaomi Home 集成（可用 SKIP_XIAOMI_HOME=1 跳过）────────────────
 echo ""
 echo "─────────────────────────────────────────"
 echo "  Step 5/6: 部署 Xiaomi Home 集成"
 echo "─────────────────────────────────────────"
-"$REPO_DIR/scripts/reinstall-xiaomi-home.sh" || {
-    echo "[WARN] Xiaomi Home 部署失败（HA 启动后仍可手动重装）"
-}
+if [ "${SKIP_XIAOMI_HOME:-0}" = "1" ]; then
+    echo "  ⏭ SKIP_XIAOMI_HOME=1，跳过 Xiaomi Home（以后可运行 scripts/reinstall-xiaomi-home.sh）"
+else
+    "$REPO_DIR/scripts/reinstall-xiaomi-home.sh" || {
+        echo "[WARN] Xiaomi Home 部署失败（HA 启动后仍可手动重装）"
+    }
+fi
 
 # ── Step 6: 初始化 udocker + 拉取镜像 ────────────────────────────────────────
 echo ""

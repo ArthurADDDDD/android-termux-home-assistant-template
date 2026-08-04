@@ -10,7 +10,7 @@ HA_CORE_SH="${HA_BASE_DIR}/home-assistant-core.sh"
 BAK_DIR="${HA_BASE_DIR}/.bak/$(date +%Y%m%d_%H%M%S)"
 
 echo "========================================="
-echo "  ha-phone bootstrap: 打补丁"
+echo "  Home Assistant Termux Toolkit bootstrap: 打补丁"
 echo "========================================="
 echo ""
 

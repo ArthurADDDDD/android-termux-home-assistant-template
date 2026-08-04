@@ -3,6 +3,30 @@
 # 幂等：可安全重复执行，已完成的步骤会自动跳过
 set -euo pipefail
 
+# ════════════════════════════════════════════════════════════════════════════════
+#  ⚠️  已弃用 — 仅供历史参考，请勿作为正式向导使用
+# ════════════════════════════════════════════════════════════════════════════════
+#  本脚本编写于旧工作流时期，依赖 ngrok + Actions on Google Console（Actions Console）。
+#  Google 已将智能家居项目迁移到 Google Home Developer Console，Actions Console 已弃用并变为只读。
+#
+#  当前正确做法：按 docs/google-home.md 使用 Google Home Developer Console 手动配置。
+#  本脚本暂时保留以便对照历史流程，未经充分测试前不建议直接重写整个部署流程。
+#  如需继续运行，请自行评估；其中引用的 ngrok / Actions Console 入口可能已不可用。
+# ════════════════════════════════════════════════════════════════════════════════
+cat <<'DEPRECATION'
+============================================================
+  弃用提示（DEPRECATED）
+
+  本脚本基于 Actions on Google Console 编写，该控制台已弃用。
+  请改用 Google Home Developer Console：
+
+    https://developers.home.google.com/
+
+  详细步骤见仓库文档 docs/google-home.md。
+  本脚本仅保留作为历史参考，不保证其中的页面/流程仍可用。
+============================================================
+DEPRECATION
+
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
@@ -498,6 +522,7 @@ phase3_actions_console() {
     echo ""
     echo "─────────────────────────────────────────"
     echo "  阶段 3/4：Actions Console 手动配置"
+    echo "  ⚠️  已弃用（Actions on Google Console 已只读，请改用 Google Home Developer Console）"
     echo "─────────────────────────────────────────"
 
     NGROK_DOMAIN=$(get_state "NGROK_DOMAIN")
@@ -622,7 +647,6 @@ phase4_ha_config() {
 
     GCP_PROJECT_ID=$(get_state "GCP_PROJECT_ID")
     HA_CONF="${HA_CONFIG}/configuration.yaml"
-    REPO_CONF="${REPO_DIR}/config/configuration.yaml"
 
     # ── 检查是否已配置 ──
     if grep -q "^google_assistant:" "$HA_CONF" 2>/dev/null; then
@@ -650,16 +674,6 @@ YAML_END
         # 追加到 HA 运行时配置
         printf '%s\n' "$GOOGLE_ASSISTANT_CONFIG" >> "$HA_CONF"
         log_ok "已注入 google_assistant 配置到: ${HA_CONF}"
-
-        # 同步到仓库
-        if [ -f "$REPO_CONF" ]; then
-            if grep -q "^google_assistant:" "$REPO_CONF" 2>/dev/null; then
-                log_info "仓库配置已存在 google_assistant 块，跳过"
-            else
-                printf '%s\n' "$GOOGLE_ASSISTANT_CONFIG" >> "$REPO_CONF"
-                log_ok "已同步配置到仓库: ${REPO_CONF}"
-            fi
-        fi
     fi
 
     # ── 验证 SA 密钥 ──

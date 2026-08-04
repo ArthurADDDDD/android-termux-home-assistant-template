@@ -13,13 +13,17 @@ PKGS=(
     curl
     openssl-tool
     termux-api
+    tmux
+    openssh
+    iproute2
+    net-tools
 )
 
 FAILED=""
 OK_COUNT=0
 
 echo "========================================="
-echo "  ha-phone bootstrap: 基础包安装"
+echo "  Home Assistant Termux Toolkit bootstrap: 基础包安装"
 echo "========================================="
 echo ""
 

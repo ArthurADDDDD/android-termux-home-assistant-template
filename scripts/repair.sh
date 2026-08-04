@@ -11,7 +11,7 @@ HA_CONFIG="${HA_BASE}/haconfig"
 
 echo ""
 echo "========================================="
-echo "  ha-phone: 修复模式"
+echo "  Home Assistant Termux Toolkit: 修复模式"
 echo "========================================="
 echo ""
 
@@ -104,13 +104,23 @@ fi
 echo ""
 echo "── 6. 检查配置 ──"
 mkdir -p "$HA_CONFIG"
-if [ -f "$HA_CONFIG/configuration.yaml" ]; then
-    echo "  ✓ configuration.yaml 存在"
-else
-    echo "  [WARN] configuration.yaml 丢失，重新部署..."
-    cp "$REPO_DIR/config/configuration.yaml" "$HA_CONFIG/configuration.yaml"
-    echo "  ✓ 已恢复"
-fi
+# 只从模板恢复缺失文件，绝不覆盖已有配置
+restore_config() {
+    local src="$1"
+    local dest="$2"
+    local label="$3"
+    if [ -f "$dest" ]; then
+        echo "  ✓ ${label} 存在"
+    elif [ -f "$src" ]; then
+        echo "  [WARN] ${label} 丢失，从模板恢复..."
+        cp "$src" "$dest"
+        echo "  ✓ 已恢复"
+    else
+        echo "  [WARN] 模板缺失，无法恢复 ${label}: $src"
+    fi
+}
+restore_config "$REPO_DIR/config/configuration.example.yaml" "$HA_CONFIG/configuration.yaml" "configuration.yaml"
+restore_config "$REPO_DIR/config/scripts.yaml"               "$HA_CONFIG/scripts.yaml"       "scripts.yaml"
 
 # ── 7. Xiaomi Home ──────────────────────────────────────────────────────────
 echo ""

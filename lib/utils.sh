@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# ha-phone shared utilities
+# Home Assistant Termux Toolkit shared utilities
 # 使用: source "$(dirname "$0")/../lib/utils.sh"
 
 # ── colors ──────────────────────────────────────────────────────────────────

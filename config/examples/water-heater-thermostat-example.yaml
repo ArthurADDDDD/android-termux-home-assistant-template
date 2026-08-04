@@ -1,0 +1,22 @@
+# Midea 热水器 → Google Home thermostat 桥接示例（设备专用，非默认配置）
+#
+# Midea water_heater 域 Google 不识别。用 generic_thermostat 包装成标准 climate 实体，
+# Google Home 即可识别为温控器（可开关、可设温度，但失去变频/整箱加热等私有 trait）。
+#
+# 使用：把下面内容合并到 ~/HomeAssistant-Termux/haconfig/configuration.yaml，
+#       并把 <WATER_HEATER_ID> 换成实际设备 ID。
+
+climate:
+  - platform: generic_thermostat
+    name: water_heater_thermostat
+    unique_id: water_heater_<WATER_HEATER_ID>_thermostat
+    heater: switch.<WATER_HEATER_ID>_power
+    target_sensor: sensor.<WATER_HEATER_ID>_current_temperature
+    min_temp: 30
+    max_temp: 75
+    target_temp: 55
+    cold_tolerance: 1
+    hot_tolerance: 1
+    precision: 1
+    ac_mode: false
+    initial_hvac_mode: "off"
