@@ -38,6 +38,7 @@ if [ -f "$PIDFILE" ]; then
     done < "$PIDFILE"
     rm -f "$PIDFILE"
 fi
+# 清理迁移到 Chisel 前遗留的旧 SSH 反向隧道进程（无害，当前隧道是 Chisel）
 pkill -f "ssh.*18123:localhost:8123" 2>/dev/null || true
 pkill -f "ha/bin/chisel" 2>/dev/null || true
 sleep 0.5

@@ -32,8 +32,8 @@ while [ $sample -lt $MAX_SAMPLES ]; do
         ha_stime="N/A"
     fi
 
-    # Tunnel process (ssh -N -R)
-    tun_pid=$(pgrep -f "ssh.*18123:localhost:8123" 2>/dev/null | head -1 || true)
+    # Tunnel process (Chisel client — 与 run-tunnel-ha.sh 的 ~/ha/bin/chisel 保持一致)
+    tun_pid=$(pgrep -f "ha/bin/chisel" 2>/dev/null | head -1 || true)
     if [ -n "$tun_pid" ]; then
         tun_stat=$(cat "/proc/${tun_pid}/stat" 2>/dev/null | awk '{print $14, $15}' || echo "0 0")
         tun_utime=$(echo "$tun_stat" | awk '{print $1}')
